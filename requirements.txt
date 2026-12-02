@@ -1,0 +1,10 @@
+# Tested combo: Python 3.9 - 3.12 (MediaPipe 0.10.14 has no wheels for 3.13+)
+# mediapipe depends on opencv-contrib-python, so we use that as our OpenCV (cv2).
+# numpy and OpenCV are pinned below 2.x / 4.11 because MediaPipe 0.10.14 needs NumPy 1.x.
+mediapipe==0.10.14
+opencv-contrib-python>=4.8,<4.11
+numpy>=1.23,<2
+pyautogui>=0.9.54
+
+# macOS only: native mouse events (drag, scroll) via Quartz
+pyobjc-framework-Quartz>=9.0; sys_platform == "darwin"
